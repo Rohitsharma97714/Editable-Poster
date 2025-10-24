@@ -41,8 +41,8 @@ A powerful web-based application for creating and editing HTML posters with drag
 
 1. **Clone the repository**
    ```bash
-   git clone https://github.com/yourusername/editable-html-poster.git
-   cd editable-html-poster
+   git clone https://github.com/Rohitsharma97714/Editable-Poster.git
+   cd Editable-Poster
    ```
 
 2. **Install dependencies**
@@ -89,7 +89,7 @@ A powerful web-based application for creating and editing HTML posters with drag
 
 ### Project Structure
 ```
-editable-html-poster/
+Editable-Poster/
 ├── src/
 │   ├── app/                 # Next.js app directory
 │   │   ├── layout.tsx      # Root layout
