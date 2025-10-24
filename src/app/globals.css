@@ -1,0 +1,123 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-gray-50 text-gray-900;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    /* Use @apply only for base utilities; move hover/transform to explicit rules */
+    @apply bg-blue-600 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 shadow-sm;
+    transform: none;
+    will-change: transform;
+  }
+  .btn-primary:hover {
+    background-color: #1d4ed8; /* bg-blue-700 */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12); /* approx. shadow-md */
+    transform: scale(1.05);
+  }
+
+  .btn-secondary {
+    @apply bg-gray-100 text-gray-800 font-medium py-2 px-4 rounded-lg transition-all duration-200 shadow-sm;
+    transform: none;
+    will-change: transform;
+  }
+  .btn-secondary:hover {
+    background-color: #e5e7eb; /* bg-gray-200 */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    transform: scale(1.05);
+  }
+
+  .btn-danger {
+    @apply bg-red-500 text-white font-medium py-2 px-4 rounded-lg transition-all duration-200 shadow-sm;
+    transform: none;
+    will-change: transform;
+  }
+  .btn-danger:hover {
+    background-color: #dc2626; /* bg-red-600 */
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    transform: scale(1.05);
+  }
+
+  .input-field {
+    /* keep base utilities via @apply, move focus styles out */
+    @apply w-full px-3 py-2 border border-gray-300 rounded-md transition-all duration-200;
+  }
+  .input-field:focus {
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(59,130,246,0.15); /* mimic focus:ring-2 ring-blue-500 */
+    border-color: transparent;
+  }
+
+  .panel {
+    @apply bg-white rounded-xl shadow-lg border border-gray-200 backdrop-blur-sm;
+  }
+
+  /* Stage container no longer applies a direct transform.
+     JS will set CSS variables (--stage-scale, --stage-translate-x, --stage-translate-y).
+     Hover effects only adjust a small offset variable so the composed transform isn't overwritten. */
+  .stage-container {
+    @apply bg-gradient-to-br from-gray-50 to-gray-100 border-2 border-dashed border-gray-300 transition-all duration-300 shadow-inner;
+    --stage-scale: 1;
+    --stage-translate-x: 0px;
+    --stage-translate-y: 0px;
+    --stage-hover-offset: 0px;
+    will-change: transform;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Inner wrapper composes the transform from variables set by JS */
+  .stage-inner {
+    position: absolute;
+    inset: 0;
+    transform: scale(var(--stage-scale, 1)) translate(var(--stage-translate-x, 0px), calc(var(--stage-translate-y, 0px) + var(--stage-hover-offset, 0px)));
+    transition: transform 180ms ease, box-shadow 180ms ease;
+    pointer-events: auto;
+  }
+
+  .stage-container:hover {
+    --stage-hover-offset: -2px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    /* intentionally avoid applying transform here — JS composes transform on .stage-inner */
+  }
+
+  .toolbar-gradient {
+    /* Tailwind disallows @apply on gradient utilities — keep explicit gradient here */
+    background-image: linear-gradient(90deg, #2563eb 0%, #7c3aed 50%, #4f46e5 100%);
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  .element-glow {
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.3);
+  }
+}
+
+/* Editable elements: default non-selectable for drag, but allow selection when editing */
+.editable-element {
+  user-select: none;
+  transition: all 0.2s ease;
+}
+
+/* When an element is in editing mode (toggle a class or contenteditable), allow text selection */
+.editable-element.editing,
+.editable-element[contenteditable="true"] {
+  user-select: text;
+}
+
+/* Small lift effect for element hover */
+.editable-element:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Focus state for keyboard accessibility */
+.editable-element:focus {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
